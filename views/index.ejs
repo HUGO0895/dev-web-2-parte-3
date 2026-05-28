@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"/>
+  <title>Hugo Leonardo — Portfólio</title>
+</head>
+<body class="bg-gray-300">
+  <%- include('partials/navbar') %>
+
+  <main class="px-6 md:px-10">
+    <!-- Hero -->
+    <section class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-center gap-10 md:gap-40 py-20 md:py-30">
+      <article class="flex-1">
+        <p class="font-bold text-slate-600 mb-1">Desenvolvedor de Software</p>
+        <h1 class="text-4xl md:text-5xl font-bold hover:scale-105 transition duration-500 inline-block cursor-default mb-4">Hugo Leonardo</h1>
+        <div class="flex gap-4 mt-6">
+          <a href="https://github.com/HUGO0895" target="_blank">
+            <button class="px-6 py-2 text-white bg-black font-bold rounded-lg hover:bg-gray-800 transition active:scale-95">Github</button>
+          </a>
+          <a href="https://www.linkedin.com/in/hugo-leonardo-perestrelo-pires-dos-santos-558547393" target="_blank">
+            <button class="px-6 py-2 text-white bg-blue-600 font-bold rounded-lg hover:bg-blue-700 transition active:scale-95">Linkedin</button>
+          </a>
+        </div>
+      </article>
+     <figure style="width:400px;height:400px;" class="overflow-hidden rounded-full border-4 border-gray-700 shadow-lg hover:scale-110 transition duration-500 shrink-0">
+  <img src="/img/WhatsApp Image 2025-09-29 at 20.39.35.jpeg" class="w-full h-full object-cover" alt="Foto Hugo">
+</figure>
+    </section>
+
+    <!-- Abas -->
+    <section class="max-w-4xl mx-auto py-10">
+      <div class="flex gap-4 justify-center mb-8">
+        <button onclick="mostrarAba('competencias')" id="btn-competencias"
+          class="px-6 py-2 text-white bg-black font-bold rounded-lg hover:bg-gray-800 transition active:scale-95">
+          Competências
+        </button>
+        <button onclick="mostrarAba('sobre')" id="btn-sobre"
+          class="px-6 py-2 text-white bg-black font-bold rounded-lg hover:bg-gray-800 transition active:scale-95">
+          Sobre
+        </button>
+        <button onclick="mostrarAba('formacao')" id="btn-formacao"
+          class="px-6 py-2 text-white bg-black font-bold rounded-lg hover:bg-gray-800 transition active:scale-95">
+          Formação
+        </button>
+      </div>
+
+      <!-- Competências Técnicas -->
+      <div id="aba-competencias" class="flex justify-center flex-wrap gap-4 font-bold">
+        <% if (competencias.length === 0) { %>
+          <p class="text-gray-500">Nenhuma competência cadastrada ainda.</p>
+        <% } %>
+        <% competencias.forEach(comp => { %>
+        <div class="group relative">
+          <button class="text-white bg-black border border-gray-400 hover:bg-gray-800 rounded-full text-sm px-6 py-2.5 transition active:scale-90">
+            <% if (comp.icone) { %><i class="<%= comp.icone %>"></i> <% } %><%= comp.nome %>
+          </button>
+          <% if (comp.descricao) { %>
+          <div class="absolute bottom-full mb-2 hidden group-hover:block bg-gray-800 text-white text-sm rounded-lg p-3 w-64 z-10 shadow-lg">
+            <% if (comp.icone) { %><i class="<%= comp.icone %>"></i> <% } %><%= comp.descricao %>
+          </div>
+          <% } %>
+        </div>
+        <% }) %>
+      </div>
+
+      <!-- Sobre / Soft Skills -->
+      <div id="aba-sobre" class="hidden p-6 bg-gray-300 rounded-lg font-bold">
+        <p class="text-gray-800 leading-relaxed mb-6">
+          Estudante de Desenvolvimento de Software Multiplataforma, apaixonado por tecnologia e inovação.
+          Buscando constantemente aprimorar conhecimentos em desenvolvimento web, mobile e desktop.
+        </p>
+        <p class="font-bold text-lg mb-4 text-gray-900">Soft Skills</p>
+        <div class="flex flex-wrap justify-center gap-6 mb-6">
+          <% if (softskills.length === 0) { %>
+            <p class="text-gray-500">Nenhuma soft skill cadastrada ainda.</p>
+          <% } %>
+          <% softskills.forEach(skill => { %>
+          <div class="group relative flex flex-col items-center cursor-pointer">
+            <span class="text-5xl group-hover:scale-110 transition-transform mb-2"><%= skill.emoji || '⭐' %></span>
+            <span class="text-sm font-medium text-gray-700 text-center"><%= skill.nome %></span>
+            <% if (skill.descricao) { %>
+            <div class="absolute bottom-full mb-2 hidden group-hover:block bg-gray-800 text-white text-sm rounded-lg p-3 w-48 z-10 shadow-lg">
+              <%= skill.descricao %>
+            </div>
+            <% } %>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+
+      <!-- Formação Acadêmica -->
+      <div id="aba-formacao" class="hidden space-y-4">
+        <% if (formacoes.length === 0) { %>
+          <p class="text-center text-gray-500">Nenhuma formação cadastrada ainda.</p>
+        <% } %>
+        <% formacoes.forEach(f => { %>
+        <div class="bg-white rounded-xl shadow px-6 py-4 max-w-2xl mx-auto hover:shadow-lg transition">
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="font-bold text-gray-800 text-lg"><%= f.curso %></h3>
+              <p class="text-gray-600"><%= f.instituicao %></p>
+              <% if (f.descricao) { %><p class="text-gray-500 text-sm mt-1"><%= f.descricao %></p><% } %>
+            </div>
+            <span class="text-sm font-bold text-gray-500 whitespace-nowrap ml-4"><%= f.inicio %> — <%= f.fim || 'Atual' %></span>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pb-10 mt-16">
+    <p class="text-center font-bold text-gray-600 uppercase text-xs tracking-widest">© 2026 Hugo Leonardo</p>
+  </footer>
+
+  <script>
+    function mostrarAba(aba) {
+      ['competencias', 'sobre', 'formacao'].forEach(id => {
+        document.getElementById('aba-' + id).classList.add('hidden');
+      });
+      document.getElementById('aba-' + aba).classList.remove('hidden');
+    }
+    mostrarAba('competencias');
+  </script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Painel Admin</title>
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <%- include('partials/navbar') %>
+
+  <main class="max-w-5xl mx-auto px-6 py-10 space-y-10">
+    <h1 class="text-3xl font-bold text-gray-800">Painel Administrativo</h1>
+
+    <!-- ── ABAS ── -->
+    <div class="flex flex-wrap gap-2">
+      <% ['projetos','certificacoes','formacoes','competencias','softskills'].forEach((aba, i) => { 
+         const labels = ['Projetos','Certificações','Formação','Competências','Soft Skills'];
+      %>
+        <button onclick="abrirAba('<%= aba %>')" id="tab-<%= aba %>"
+          class="px-4 py-2 rounded-lg font-bold text-sm transition border-2 border-transparent tab-btn
+                 <%= i === 0 ? 'bg-gray-800 text-white' : 'bg-white text-gray-700 hover:bg-gray-200' %>">
+          <%= labels[i] %>
+        </button>
+      <% }) %>
+    </div>
+
+    <!-- ══════════ PROJETOS ══════════ -->
+    <div id="painel-projetos" class="painel space-y-6">
+      <!-- Formulário -->
+      <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-xl font-bold mb-4 text-gray-800">Adicionar Projeto</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input id="p-titulo" placeholder="Título *" class="input col-span-2">
+          <textarea id="p-descricao" placeholder="Descrição *" rows="3" class="input col-span-2"></textarea>
+          <input id="p-tecnologias" placeholder="Tecnologias (ex: React, Node.js)">
+          <input id="p-link" placeholder="Link (URL)" class="input">
+        </div>
+        <button onclick="adicionarProjeto()" class="btn-primary mt-4">Adicionar</button>
+      </div>
+      <!-- Lista -->
+      <div id="lista-projetos" class="space-y-3"></div>
+    </div>
+
+    <!-- ══════════ CERTIFICAÇÕES ══════════ -->
+    <div id="painel-certificacoes" class="painel hidden space-y-6">
+      <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-xl font-bold mb-4 text-gray-800">Adicionar Certificação</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input id="c-nome" placeholder="Nome da certificação *" class="input col-span-2">
+          <input id="c-instituicao" placeholder="Instituição *" class="input">
+          <input id="c-ano" placeholder="Ano (ex: 2024)" type="number" class="input">
+          <select id="c-status" class="input">
+            <option value="Concluido">Concluído</option>
+            <option value="Cursando">Cursando</option>
+          </select>
+        </div>
+        <button onclick="adicionarCert()" class="btn-primary mt-4">Adicionar</button>
+      </div>
+      <div id="lista-certificacoes" class="space-y-3"></div>
+    </div>
+
+    <!-- ══════════ FORMAÇÃO ══════════ -->
+    <div id="painel-formacoes" class="painel hidden space-y-6">
+      <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-xl font-bold mb-4 text-gray-800">Adicionar Formação</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input id="f-curso" placeholder="Curso *" class="input col-span-2">
+          <input id="f-instituicao" placeholder="Instituição *" class="input col-span-2">
+          <input id="f-inicio" placeholder="Ano início (ex: 2023)" class="input">
+          <input id="f-fim" placeholder="Ano fim ou 'Atual'" class="input">
+          <textarea id="f-descricao" placeholder="Descrição (opcional)" rows="2" class="input col-span-2"></textarea>
+        </div>
+        <button onclick="adicionarFormacao()" class="btn-primary mt-4">Adicionar</button>
+      </div>
+      <div id="lista-formacoes" class="space-y-3"></div>
+    </div>
+
+    <!-- ══════════ COMPETÊNCIAS ══════════ -->
+    <div id="painel-competencias" class="painel hidden space-y-6">
+      <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-xl font-bold mb-4 text-gray-800">Adicionar Competência Técnica</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input id="comp-nome" placeholder="Nome (ex: Python) *" class="input">
+          <input id="comp-icone" placeholder="Classe do ícone (ex: devicon-python-plain)" class="input">
+          <textarea id="comp-descricao" placeholder="Descrição (aparece no hover)" rows="2" class="input col-span-2"></textarea>
+          <select id="comp-nivel" class="input">
+            <option value="Básico">Básico</option>
+            <option value="Intermediário" selected>Intermediário</option>
+            <option value="Avançado">Avançado</option>
+          </select>
+        </div>
+        <button onclick="adicionarComp()" class="btn-primary mt-4">Adicionar</button>
+      </div>
+      <div id="lista-competencias" class="space-y-3"></div>
+    </div>
+
+    <!-- ══════════ SOFT SKILLS ══════════ -->
+    <div id="painel-softskills" class="painel hidden space-y-6">
+      <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-xl font-bold mb-4 text-gray-800">Adicionar Soft Skill</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input id="ss-nome" placeholder="Nome (ex: Comunicação) *" class="input">
+          <input id="ss-emoji" placeholder="Emoji (ex: 💬)" class="input">
+          <textarea id="ss-descricao" placeholder="Descrição (aparece no hover)" rows="2" class="input col-span-2"></textarea>
+        </div>
+        <button onclick="adicionarSS()" class="btn-primary mt-4">Adicionar</button>
+      </div>
+      <div id="lista-softskills" class="space-y-3"></div>
+    </div>
+  </main>
+
+  <!-- ══════════ MODAL DE EDIÇÃO ══════════ -->
+  <div id="modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 space-y-4" id="modal-body">
+      <div class="flex justify-between items-center">
+        <h3 class="text-xl font-bold" id="modal-titulo">Editar</h3>
+        <button onclick="fecharModal()" class="text-gray-400 hover:text-red-500 text-2xl leading-none">&times;</button>
+      </div>
+      <div id="modal-campos" class="space-y-3"></div>
+      <button onclick="salvarEdicao()" class="btn-primary w-full">Salvar Alterações</button>
+    </div>
+  </div>
+
+  <style>
+    .input { @apply w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gray-500; }
+    .btn-primary { @apply px-5 py-2 bg-gray-800 text-white font-bold rounded-lg hover:bg-gray-900 transition text-sm; }
+    .btn-edit { @apply text-blue-600 hover:text-blue-800 p-1; }
+    .btn-del { @apply text-red-500 hover:text-red-700 p-1; }
+  </style>
+
+  <script>
+    const token = () => localStorage.getItem('token');
+    const H = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token() };
+
+    // ── ABAS ──────────────────────────────────────────────────────────────────
+    const abas = ['projetos','certificacoes','formacoes','competencias','softskills'];
+    function abrirAba(aba) {
+      abas.forEach(a => {
+        document.getElementById('painel-' + a).classList.add('hidden');
+        document.getElementById('tab-' + a).classList.remove('bg-gray-800','text-white');
+        document.getElementById('tab-' + a).classList.add('bg-white','text-gray-700');
+      });
+      document.getElementById('painel-' + aba).classList.remove('hidden');
+      document.getElementById('tab-' + aba).classList.add('bg-gray-800','text-white');
+      document.getElementById('tab-' + aba).classList.remove('bg-white','text-gray-700');
+      carregar(aba);
+    }
+
+    // ── CARREGAR LISTAS ───────────────────────────────────────────────────────
+    async function carregar(tipo) {
+      const res = await fetch('/api/' + tipo);
+      const dados = await res.json();
+      renderLista(tipo, dados);
+    }
+
+    function renderLista(tipo, dados) {
+      const el = document.getElementById('lista-' + tipo);
+      if (!dados.length) { el.innerHTML = '<p class="text-gray-400 text-sm">Nenhum item cadastrado.</p>'; return; }
+      el.innerHTML = dados.map(item => cardItem(tipo, item)).join('');
+    }
+
+    function cardItem(tipo, item) {
+      const label = {
+        projetos: item.titulo,
+        certificacoes: item.nome + ' — ' + item.instituicao,
+        formacoes: item.curso + ' | ' + item.instituicao,
+        competencias: item.nome + (item.nivel ? ' [' + item.nivel + ']' : ''),
+        softskills: (item.emoji || '') + ' ' + item.nome,
+      }[tipo];
+
+      return `<div class="bg-white rounded-lg shadow px-5 py-3 flex justify-between items-center">
+        <span class="font-medium text-gray-700 text-sm">${label}</span>
+        <div class="flex gap-2">
+          <button class="btn-edit" onclick='abrirModal("${tipo}", ${JSON.stringify(item)})'>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          </button>
+          <button class="btn-del" onclick="deletar('${tipo}', ${item.id})">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </button>
+        </div>
+      </div>`;
+    }
+
+    // ── MODAL DE EDIÇÃO ───────────────────────────────────────────────────────
+    let modalState = {};
+    const campos = {
+      projetos: [
+        { id:'titulo', label:'Título', type:'text' },
+        { id:'descricao', label:'Descrição', type:'textarea' },
+        { id:'tecnologias', label:'Tecnologias', type:'text' },
+        { id:'link', label:'Link', type:'text' },
+      ],
+      certificacoes: [
+        { id:'nome', label:'Nome', type:'text' },
+        { id:'instituicao', label:'Instituição', type:'text' },
+        { id:'ano', label:'Ano', type:'number' },
+        { id:'status', label:'Status', type:'select', opts:['Concluido','Cursando'] },
+      ],
+      formacoes: [
+        { id:'curso', label:'Curso', type:'text' },
+        { id:'instituicao', label:'Instituição', type:'text' },
+        { id:'inicio', label:'Início', type:'text' },
+        { id:'fim', label:'Fim', type:'text' },
+        { id:'descricao', label:'Descrição', type:'textarea' },
+      ],
+      competencias: [
+        { id:'nome', label:'Nome', type:'text' },
+        { id:'icone', label:'Classe do ícone', type:'text' },
+        { id:'descricao', label:'Descrição', type:'textarea' },
+        { id:'nivel', label:'Nível', type:'select', opts:['Básico','Intermediário','Avançado'] },
+      ],
+      softskills: [
+        { id:'nome', label:'Nome', type:'text' },
+        { id:'emoji', label:'Emoji', type:'text' },
+        { id:'descricao', label:'Descrição', type:'textarea' },
+      ],
+    };
+
+    function abrirModal(tipo, item) {
+      modalState = { tipo, id: item.id };
+      document.getElementById('modal-titulo').textContent = 'Editar';
+      document.getElementById('modal-campos').innerHTML = campos[tipo].map(c => {
+        const val = item[c.id] ?? '';
+        if (c.type === 'textarea') return `<label class="text-sm font-bold text-gray-700">${c.label}<textarea id="m-${c.id}" rows="3" class="input mt-1 block">${val}</textarea></label>`;
+        if (c.type === 'select') return `<label class="text-sm font-bold text-gray-700">${c.label}<select id="m-${c.id}" class="input mt-1 block">${c.opts.map(o=>`<option value="${o}" ${val===o?'selected':''}>${o}</option>`).join('')}</select></label>`;
+        return `<label class="text-sm font-bold text-gray-700">${c.label}<input type="${c.type}" id="m-${c.id}" value="${val}" class="input mt-1 block"></label>`;
+      }).join('');
+      document.getElementById('modal').classList.remove('hidden');
+    }
+
+    function fecharModal() { document.getElementById('modal').classList.add('hidden'); }
+
+    async function salvarEdicao() {
+      const { tipo, id } = modalState;
+      const body = {};
+      campos[tipo].forEach(c => {
+        const el = document.getElementById('m-' + c.id);
+        if (el) body[c.id] = el.value;
+      });
+      const res = await fetch(`/api/${tipo}/${id}`, { method:'PUT', headers:H, body:JSON.stringify(body) });
+      if (res.ok) { fecharModal(); carregar(tipo); }
+      else alert('Erro ao salvar. Verifique se ainda está logado.');
+    }
+
+    // ── DELETAR ───────────────────────────────────────────────────────────────
+    async function deletar(tipo, id) {
+      if (!confirm('Tem certeza que deseja excluir?')) return;
+      const res = await fetch(`/api/${tipo}/${id}`, { method:'DELETE', headers:H });
+      if (res.ok) carregar(tipo);
+      else alert('Erro ao excluir.');
+    }
+
+    // ── ADICIONAR ─────────────────────────────────────────────────────────────
+    async function adicionarProjeto() {
+      const body = {
+        titulo: document.getElementById('p-titulo').value,
+        descricao: document.getElementById('p-descricao').value,
+        tecnologias: document.getElementById('p-tecnologias').value,
+        link: document.getElementById('p-link').value,
+      };
+      const res = await fetch('/api/projetos', { method:'POST', headers:H, body:JSON.stringify(body) });
+      if (res.ok) { ['p-titulo','p-descricao','p-tecnologias','p-link'].forEach(id => document.getElementById(id).value=''); carregar('projetos'); }
+      else alert('Erro ao adicionar. Campos obrigatórios: título e descrição.');
+    }
+
+    async function adicionarCert() {
+      const body = {
+        nome: document.getElementById('c-nome').value,
+        instituicao: document.getElementById('c-instituicao').value,
+        ano: document.getElementById('c-ano').value || null,
+        status: document.getElementById('c-status').value,
+      };
+      const res = await fetch('/api/certificacoes', { method:'POST', headers:H, body:JSON.stringify(body) });
+      if (res.ok) { ['c-nome','c-instituicao','c-ano'].forEach(id => document.getElementById(id).value=''); carregar('certificacoes'); }
+      else alert('Preencha nome e instituição.');
+    }
+
+    async function adicionarFormacao() {
+      const body = {
+        curso: document.getElementById('f-curso').value,
+        instituicao: document.getElementById('f-instituicao').value,
+        inicio: document.getElementById('f-inicio').value,
+        fim: document.getElementById('f-fim').value,
+        descricao: document.getElementById('f-descricao').value,
+      };
+      const res = await fetch('/api/formacoes', { method:'POST', headers:H, body:JSON.stringify(body) });
+      if (res.ok) { ['f-curso','f-instituicao','f-inicio','f-fim','f-descricao'].forEach(id => document.getElementById(id).value=''); carregar('formacoes'); }
+      else alert('Preencha curso e instituição.');
+    }
+
+    async function adicionarComp() {
+      const body = {
+        nome: document.getElementById('comp-nome').value,
+        icone: document.getElementById('comp-icone').value,
+        descricao: document.getElementById('comp-descricao').value,
+        nivel: document.getElementById('comp-nivel').value,
+      };
+      const res = await fetch('/api/competencias', { method:'POST', headers:H, body:JSON.stringify(body) });
+      if (res.ok) { ['comp-nome','comp-icone','comp-descricao'].forEach(id => document.getElementById(id).value=''); carregar('competencias'); }
+      else alert('Preencha o nome.');
+    }
+
+    async function adicionarSS() {
+      const body = {
+        nome: document.getElementById('ss-nome').value,
+        emoji: document.getElementById('ss-emoji').value,
+        descricao: document.getElementById('ss-descricao').value,
+      };
+      const res = await fetch('/api/softskills', { method:'POST', headers:H, body:JSON.stringify(body) });
+      if (res.ok) { ['ss-nome','ss-emoji','ss-descricao'].forEach(id => document.getElementById(id).value=''); carregar('softskills'); }
+      else alert('Preencha o nome.');
+    }
+
+    // ── INIT ──────────────────────────────────────────────────────────────────
+    abrirAba('projetos');
+  </script>
+</body>
+</html>

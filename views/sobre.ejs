@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Certificações — Hugo Leonardo</title>
+</head>
+<body class="bg-gray-300">
+  <%- include('partials/navbar') %>
+
+  <main class="px-6 lg:px-20 max-w-5xl mx-auto py-10 space-y-12">
+
+    <!-- Certificações -->
+    <section>
+      <h2 class="text-3xl font-bold text-gray-800 mb-6">Certificações</h2>
+
+      <% if (!certificacoes || certificacoes.length === 0) { %>
+        <div class="bg-white rounded-xl p-10 text-center shadow">
+          <p class="text-gray-400 text-lg">Nenhuma certificação cadastrada ainda.</p>
+        </div>
+      <% } %>
+
+      <div class="flex flex-col gap-4">
+        <% (certificacoes || []).forEach(cert => { %>
+        <div class="bg-white rounded-xl shadow px-6 py-4 grid grid-cols-1 md:grid-cols-3 items-center hover:shadow-lg transition duration-300">
+          <div class="md:col-span-2">
+            <h3 class="font-bold text-blue-600 text-lg"><%= cert.nome %></h3>
+            <p class="text-gray-600 text-sm"><%= cert.instituicao %><% if (cert.ano) { %> · <%= cert.ano %><% } %></p>
+          </div>
+          <div class="text-left md:text-right mt-2 md:mt-0">
+            <span class="text-sm font-bold <%= cert.status === 'Concluido' ? 'text-green-600' : 'text-yellow-600' %>">
+              <%= cert.status === 'Concluido' ? '✔ Concluído' : '⏳ Cursando' %>
+            </span>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </section>
+
+    <!-- Formação Acadêmica -->
+    <section>
+      <h2 class="text-3xl font-bold text-gray-800 mb-6">Formação Acadêmica</h2>
+
+      <% if (!formacoes || formacoes.length === 0) { %>
+        <div class="bg-white rounded-xl p-10 text-center shadow">
+          <p class="text-gray-400 text-lg">Nenhuma formação cadastrada ainda.</p>
+        </div>
+      <% } %>
+
+      <div class="flex flex-col gap-4">
+        <% (formacoes || []).forEach(f => { %>
+        <div class="bg-white rounded-xl shadow px-6 py-5 hover:shadow-lg transition duration-300">
+          <div class="flex justify-between items-start flex-wrap gap-2">
+            <div>
+              <h3 class="font-bold text-gray-800 text-lg"><%= f.curso %></h3>
+              <p class="text-gray-600"><%= f.instituicao %></p>
+              <% if (f.descricao) { %><p class="text-gray-500 text-sm mt-1"><%= f.descricao %></p><% } %>
+            </div>
+            <span class="text-sm font-bold text-gray-500 whitespace-nowrap">
+              <%= f.inicio %> — <%= f.fim || 'Atual' %>
+            </span>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pb-10 mt-10">
+    <p class="text-center font-bold text-gray-500 uppercase text-xs tracking-widest">© 2026 Hugo Leonardo</p>
+  </footer>
+</body>
+</html>
